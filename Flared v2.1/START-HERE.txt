@@ -1,0 +1,27 @@
+Flared V2 | GitHub setup for Windows
+
+The archive label is Flared v2.1. The application inside is development build
+2.2.0. Use the actual build version for release tags and update checks.
+
+1. Extract the ZIP. Install GitHub Desktop and sign in.
+2. In GitHub Desktop choose File > New repository. Name it Flared-V2.
+   Choose a new location outside the extracted folders. Leave README,
+   license and gitignore initialization off.
+3. Choose Repository > Show in Explorer. Copy everything INSIDE the
+   extracted Flared-V2 folder here, including .github and .gitignore.
+   You should see Flared.slnx and README.md at the top level.
+4. Review Changes, enter "Initial Flared V2 source", then Commit to main.
+   Choose Publish repository when ready. Clear "Keep this code private"
+   only if you want it public. Check Actions for the Windows build.
+5. Repeat steps 2 through 4 with Flared-V2-Website for the site. Its
+   package.json belongs at the top level. Follow DEPLOYMENT.md and set
+   NEXT_PUBLIC_FLARED_REPO=YOUR_USERNAME/Flared-V2
+   NEXT_PUBLIC_SITE_REPO=YOUR_USERNAME/Flared-V2-Website
+   Replace YOUR_USERNAME with your actual GitHub account name.
+
+Keep release downloads outside source control. Extract the separate release
+assets ZIP and attach the individual files to a draft release in Flared-V2
+with tag v2.2.0. The included Windows builds are unsigned. Review docs/BUILD.md
+and docs/VERIFICATION.md and complete Windows testing before publication.
+Follow the signing instructions and configure Flared/Distribution.cs before
+distributing automatic updates. Never commit private keys or passwords.

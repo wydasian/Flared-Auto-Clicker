@@ -1,0 +1,115 @@
+PASS CPS, CDC and interval
+PASS boundaries
+PASS duration conversion
+PASS duplicate bindings
+PASS 500 superseded navigation refreshes
+PASS migrate old startup pages
+PASS Balanced excludes elevated settings
+PASS Competitive excludes elevated settings
+PASS Maximum FPS excludes elevated settings
+PASS Custom excludes elevated settings
+PASS game settings round trip
+PASS reject unsafe priority
+PASS reject unknown profile
+PASS missing installation
+PASS standard and launcher versions path
+PASS new install after update
+PASS player names
+PASS launch triggers once
+PASS stable game does not retrigger
+PASS PID reuse ends prior game
+PASS exit triggers once
+PASS manual-only changes
+PASS snapshot before write Power
+PASS readback after restore Power
+PASS snapshot before write Priority/323/12345
+PASS readback after restore Priority/323/12345
+PASS snapshot before write Animation
+PASS readback after restore Animation
+PASS snapshot before write Menus
+PASS readback after restore Menus
+PASS snapshot before write Quiet
+PASS readback after restore Quiet
+PASS snapshot before write Tray
+PASS readback after restore Tray
+PASS snapshot before write DNS/id
+PASS readback after restore DNS/id
+PASS snapshot before write Suspend/id
+PASS readback after restore Suspend/id
+PASS snapshot before write EEE/id
+PASS readback after restore EEE/id
+PASS recover interrupted write from pending journal
+PASS preserve outside changes
+PASS import cannot schedule unattended changes
+PASS UAC denial never reports success
+PASS skip unsupported setting
+PASS throughput units and counter reset
+PASS jitter excludes dropped probes
+PASS queueing heuristic requires load and enough samples
+PASS JSON profile round trip
+PASS preset association
+PASS all community entries
+PASS timing only, Left Godlike MS
+PASS timing only, Left Crit V8 MS
+PASS timing only, Left YoLocal MS
+PASS timing only, Left Snoopys MS
+PASS timing only, Left Asian MS
+PASS timing only, Left Bacon MS
+PASS timing only, Left Ish MS
+PASS timing only, Left Chubby Waffles MS
+PASS timing only, Right Godlike MS
+PASS timing only, Right Crit V8 MS
+PASS timing only, Right YoLocal MS
+PASS timing only, Right Snoopys MS
+PASS timing only, Right Asian MS
+PASS timing only, Right Bacon MS
+PASS timing only, Right Ish MS
+PASS timing only, Right Chubby Waffles MS
+PASS timing only, Keyboard Godlike MS
+PASS timing only, Keyboard Crit V8 MS
+PASS timing only, Keyboard YoLocal MS
+PASS timing only, Keyboard Snoopys MS
+PASS timing only, Keyboard Asian MS
+PASS timing only, Keyboard Bacon MS
+PASS timing only, Keyboard Ish MS
+PASS timing only, Keyboard Chubby Waffles MS
+PASS timing only, Middle Godlike MS
+PASS timing only, Middle Crit V8 MS
+PASS timing only, Middle YoLocal MS
+PASS timing only, Middle Snoopys MS
+PASS timing only, Middle Asian MS
+PASS timing only, Middle Bacon MS
+PASS timing only, Middle Ish MS
+PASS timing only, Middle Chubby Waffles MS
+PASS reject invalid duty and precision
+PASS backup recovery
+PASS recover original from journal backup
+PASS detect change between backup and write
+PASS persistent change journal
+PASS restore and verify
+PASS unverified optimization
+PASS exact click limit
+PASS exclude overlapping sessions
+PASS cancel during press releases input
+PASS GitHub assets and channels
+PASS semantic order
+PASS version-bound signature
+PASS tampered package
+PASS input pressed before foreground switch
+PASS release after foreground switch
+PASS reject disallowed start
+PASS time limit
+PASS Eco fractional CDC and limits
+PASS Eco starts
+PASS Eco cancellation releases button
+PASS Balanced fractional CDC and limits
+PASS Balanced starts
+PASS Balanced cancellation releases button
+PASS High accuracy fractional CDC and limits
+PASS High accuracy starts
+PASS High accuracy cancellation releases button
+PASS Left variation double and odd limit
+PASS Right variation double and odd limit
+PASS Middle variation double and odd limit
+PASS Keyboard variation double and odd limit
+114 checks passed

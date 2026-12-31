@@ -1,0 +1,58 @@
+name: Windows
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Prepare a private release draft from main after review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: choco install nsis -y --no-progress
+      - run: ./scripts/build.ps1
+      - run: ./scripts/review.ps1
+      - run: ./scripts/test-installer.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Flared-Windows
+          path: |
+            artifacts/screens/
+            artifacts/FlaredSetup.exe
+            artifacts/FlaredPortable.zip
+            artifacts/SHA256SUMS.txt
+  draft:
+    if: github.event_name == 'workflow_dispatch' && inputs.draft && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Flared-Windows
+          path: artifacts
+      - name: Sign package digest and create draft
+        env:
+          FLARED_SIGNING_PEM: ${{ secrets.FLARED_SIGNING_PEM }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version=([xml](Get-Content -Raw Directory.Build.props)).Project.PropertyGroup.Version
+          $assets=@('artifacts/FlaredSetup.exe','artifacts/FlaredPortable.zip','artifacts/SHA256SUMS.txt')
+          if ($env:FLARED_SIGNING_PEM) {
+            ./scripts/sign.ps1
+            $assets+='artifacts/FlaredSetup.sig'
+          }
+          gh release create "v$version" --target $env:GITHUB_SHA --draft --generate-notes @assets

@@ -1,0 +1,164 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Shared sizing keeps the unit picker aligned with its numeric input. -->
+    <Style x:Key="Field" TargetType="Control">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="MinHeight" Value="35"/>
+        <Setter Property="Margin" Value="3"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Background" Value="{DynamicResource FieldSurface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource FieldEdge}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentLine}"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value=".64"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="TextBox" BasedOn="{StaticResource Field}">
+        <Setter Property="CaretBrush" Value="{DynamicResource AccentText}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/>
+        <Setter Property="SelectionOpacity" Value=".45"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border CornerRadius="7" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="False" Background="Transparent"
+                                      BorderThickness="0" HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Hidden"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ChoiceRow" TargetType="ComboBoxItem">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="MinHeight" Value="33"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="Row" Background="Transparent" CornerRadius="5"
+                            BorderBrush="Transparent" BorderThickness="1" Padding="9,5">
+                        <DockPanel>
+                            <Path x:Name="Check" DockPanel.Dock="Right" Width="14" Height="14"
+                                  VerticalAlignment="Center" Margin="12,0,0,0" Visibility="Hidden"
+                                  Data="M1.5,7.5 L5.4,11 L12.5,3.4" Stroke="{DynamicResource AccentText}"
+                                  StrokeThickness="1.9" StrokeLineJoin="Round"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource FieldSurface}"/>
+                            <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource FieldEdge}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource AccentWash}"/>
+                            <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Row" Property="Opacity" Value=".55"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Keep the WPF ComboBox selection model, keyboard handling and popup contract. -->
+    <Style TargetType="ComboBox" BasedOn="{StaticResource Field}">
+        <Setter Property="MinWidth" Value="110"/>
+        <Setter Property="MaxWidth" Value="280"/>
+        <Setter Property="MaxDropDownHeight" Value="285"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="IsTextSearchEnabled" Value="True"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource ChoiceRow}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid x:Name="Picker" SnapsToDevicePixels="True">
+                        <Border x:Name="Shell" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7"/>
+                        <Border x:Name="Tint" CornerRadius="6" Margin="1" Background="{DynamicResource AccentWash}"
+                                Opacity="0" IsHitTestVisible="False"/>
+                        <DockPanel Margin="{TemplateBinding Padding}" IsHitTestVisible="False">
+                            <Path x:Name="Chevron" DockPanel.Dock="Right" Width="12" Height="12"
+                                  Margin="12,0,0,0" VerticalAlignment="Center" RenderTransformOrigin=".5,.5"
+                                  Stroke="{DynamicResource AccentText}" StrokeThickness="1.7"
+                                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Data="M1.5,3.75 L6,8.25 L10.5,3.75"/>
+                            <Path x:Name="Clock" DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,8,0"
+                                  VerticalAlignment="Center" Visibility="Collapsed"
+                                  Stroke="{DynamicResource AccentText}" StrokeThickness="1.45"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Data="M8,1.5 A6.5,6.5 0 0 1 8,14.5 A6.5,6.5 0 0 1 8,1.5 Z M8,4.3 V8 L10.8,9.7"/>
+                            <TextBlock x:Name="Choice" VerticalAlignment="Center" Text="{TemplateBinding Text}"
+                                       TextTrimming="CharacterEllipsis" Foreground="{TemplateBinding Foreground}"/>
+                        </DockPanel>
+                        <ToggleButton x:Name="OpenList" Style="{x:Null}" OverridesDefaultStyle="True" ClickMode="Press" Focusable="False" IsTabStop="False"
+                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="Transparent" CornerRadius="7"/>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <Popup x:Name="PART_Popup" Placement="Bottom" PlacementTarget="{Binding ElementName=Picker}"
+                               AllowsTransparency="True" Focusable="False" PopupAnimation="None"
+                               IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                            <Border x:Name="Menu" Margin="0,5" Padding="4" CornerRadius="9"
+                                    MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    MaxWidth="420" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    BorderBrush="{DynamicResource FieldEdge}" BorderThickness="1"
+                                    Background="{DynamicResource Panel}" TextElement.FontWeight="Normal">
+                                <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled" Focusable="False"
+                                              Background="Transparent" BorderThickness="0" Padding="0">
+                                    <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="Time">
+                            <Setter TargetName="Clock" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="SelectedIndex" Value="-1">
+                            <Setter TargetName="Choice" Property="Text" Value="Select…"/>
+                            <Setter TargetName="Choice" Property="Foreground" Value="{DynamicResource Quiet}"/>
+                        </Trigger>
+                        <Trigger Property="HasItems" Value="False">
+                            <Setter TargetName="Choice" Property="Text" Value="None available"/>
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="Shell" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,13 @@
+# Design decisions
+
+- Keep two independent MIT repositories. The site consumes public GitHub metadata. No database, shared login, tracking service or private token is required.
+- Core is platform-neutral. Profile snapshots isolate each running session from UI changes. A single cancellable worker uses Stopwatch deadlines, a Windows high-resolution waitable timer where available and a cancellation handle. The worker skips missed deadlines rather than accumulating a burst. Its finally block attempts release after errors. The OS can deny delivery. An abrupt process kill cannot run managed cleanup.
+- The WPF shell uses a small main view model, native WPF view builders and shared XAML styles. Code-behind currently coordinates navigation, commands and Windows services. UI state is separated from the scheduler. The hotkey message pump handles only key transitions and side buttons, ignores injected input and does not save typed text. F12 directly cancels the worker. Window changes do not stop automation. Optional application associations select idle presets only. No game memory or injected code is used.
+- Profile and settings storage uses temp files, flush, replace and a last-good backup. Corrupt settings are quarantined. Session counters are in memory. The Tools pages and their history writes were retired in 2.1. Monitoring retains 1,800 samples in memory. Crash logs and backups may include local paths. Share redacted excerpts only.
+- Windows performance counters, WMI and IP statistics supply supported metrics. Unsourced metrics remain unavailable. Network tests start on request. When configured, GitHub release checks run automatically after setup at startup and every six hours. Discord presence uses local IPC. Native game and graphics settings are opened in Windows instead of changing undocumented keys.
+- Reversible operations record the original value before applying, then read back the setting. An interrupted operation remains pending. History is a record of the last verification, not proof that a later external change has not occurred. No persistent elevated service is installed.
+
+
+## WPF motion
+
+Motion.cs owns visual easing and transient control feedback. Presentation.cs coordinates modal generations, notices, vector branding and the session stop affordance. Charts.cs interpolates UI snapshots, never input events. The Animations preview reads the current profile without starting a session. Ambient animations run at a requested 30 frames per second and are detached when the owner unloads. Graph redraws are bounded to the latest 300 data points. UI preference changes have no effect on engine deadlines.

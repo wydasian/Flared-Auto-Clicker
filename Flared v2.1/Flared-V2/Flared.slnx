@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Core/Core.csproj" />
+  <Project Path="Flared/Flared.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>

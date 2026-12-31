@@ -1,0 +1,6 @@
+Debian GNU/Linux 13 (trixie)
+In-memory output only. No Windows input, GPU work or visual rendering.
+Mode,ConfiguredCPS,Count,Seconds,AchievedCPS,MeanLatenessMs,ProcessCpuMs
+Eco,40.03,120,3.001,39.99,1.016,76
+Balanced,40.03,121,3.001,40.32,0.872,41
+High accuracy,40.03,120,3.001,39.99,0.769,35
